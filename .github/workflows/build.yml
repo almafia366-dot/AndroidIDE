@@ -44,6 +44,7 @@ env:
 jobs:
   build_apk:
     strategy:
+      fail-fast: false
       matrix:
         build_type: ['debug', 'release']
     name: Build APK
@@ -182,6 +183,7 @@ jobs:
     name: Run connected checks
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         api-level: [ 26, 32 ]
         target: [ default ]
