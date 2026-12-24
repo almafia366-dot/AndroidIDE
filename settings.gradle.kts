@@ -119,7 +119,7 @@ if (FDroidConfig.hasRead && FDroidConfig.isFDroidBuild) {
   // CI builds use a run-scoped version without invoking Nyx/JGit.
   gradle.rootProject {
     val runNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "local"
-    version = "0.0.0-ci.$runNumber"
+    version = "v0.0.0-ci.$runNumber"
   }
 }
 
