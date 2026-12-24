@@ -110,9 +110,16 @@ if (FDroidConfig.hasRead && FDroidConfig.isFDroidBuild) {
 
     project.setProperty("version", simpleVersion)
   }
-} else if(isGitRepo) {
+} else if (isGitRepo && System.getenv("CI")?.equals("true", ignoreCase = true) != true) {
+  // Nyx uses JGit, which cannot reliably resolve this repository's SHA-256 object IDs in CI.
   apply {
     plugin("com.mooltiverse.oss.nyx")
+  }
+} else if (isGitRepo) {
+  // CI builds use a run-scoped version without invoking Nyx/JGit.
+  gradle.rootProject {
+    val runNumber = System.getenv("GITHUB_RUN_NUMBER") ?: "local"
+    version = "0.0.0-ci.$runNumber"
   }
 }
 
