@@ -38,6 +38,14 @@ class AiProviderStore(context: Context) {
     return decrypt(encrypted)
   }
 
+  fun saveBaseUrl(providerId: String, baseUrl: String) {
+    require(providerId.isNotBlank()) { "Provider ID must not be blank" }
+    preferences.edit().putString("provider_base_url.$providerId", baseUrl.trim()).apply()
+  }
+
+  fun readBaseUrl(providerId: String): String? =
+    preferences.getString("provider_base_url.$providerId", null)
+
   fun saveSelection(providerId: String, modelId: String) {
     require(providerId.isNotBlank()) { "Provider ID must not be blank" }
     require(modelId.isNotBlank()) { "Model ID must not be blank" }
