@@ -18,4 +18,19 @@
 <resources>
   <!--  Required by F-Droid-->
   <string name="app_name" translatable="false">AndroidIDE</string>
+  <string name="ai_provider_manager_title">AI Providers</string>
+  <string name="ai_provider_manager_summary">Choose an AI provider and model for future assistant integration.</string>
+  <string name="ai_provider_manager_entry_title">Provider and model</string>
+  <string name="ai_provider_manager_entry_summary">Configure the provider, API key and model.</string>
+  <string name="ai_provider_choose_title">Choose AI provider</string>
+  <string name="ai_provider_api_key_title">Provider API key</string>
+  <string name="ai_provider_api_key_message">Enter the API key. Leave it empty to keep the saved key.</string>
+  <string name="ai_provider_api_key_hint">API key</string>
+  <string name="ai_provider_remove_key">Remove key</string>
+  <string name="ai_provider_choose_model_title">Choose model</string>
+  <string name="ai_provider_custom_endpoint_title">OpenAI-compatible endpoint</string>
+  <string name="ai_provider_custom_model_title">Custom model ID</string>
+  <string name="ai_provider_custom_model_hint">Model ID from your provider</string>
+  <string name="ai_provider_https_required">Use an HTTPS endpoint.</string>
+  <string name="ai_provider_saved">AI provider and model saved.</string>
 </resources>
